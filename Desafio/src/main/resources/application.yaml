@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: document-manager
+
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ged_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# =========================
+# JWT CONFIG
+# =========================
+security:
+  jwt:
+    secret: my-super-secret-key-change-this-in-prod
+    expiration: 3600000   # 1 hora em ms
+    issuer: document-manager
+
+# =========================
+# STORAGE CONFIG
+# =========================
+storage:
+  local:
+    path: ./storage
+
+# =========================
+# DOCUMENT CONFIG
+# =========================
+document:
+  allowed-types:
+    - application/pdf
+    - image/png
+    - image/jpeg
+
+# =========================
+# SWAGGER / OPENAPI
+# =========================
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
